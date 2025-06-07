@@ -36,35 +36,35 @@ Then add group id, artifact id, version and package name
 #### Guidelines
 https://maven.apache.org/guides/mini/guide-naming-conventions.html
 
-- [x]  group id
+- #### [x]  group id
 - reverse domain name
 
-com.example
+`com.example`
 
-com.github.username
+`com.github.username`
 
-- [x]  artifact id
+- #### [x]  artifact id
 
 - Name of package (jarwar and etc), unique id within the group
 - lower case letter and hypens
 
-my-app
+`my-app`
 
-user-service
+`user-service`
 
-- [x]  version
+- #### [x]  version
 
 - MAJOR.MINOR.PATH
 - -SNAPSHOT for unstable or development build
 
-1.0.1
+`1.0.1`
 
-1.0.-SNAPSHOT
+`1.0.-SNAPSHOT`
 
-- [x]  package name
+- #### [x]  package name
 
 - Combination of group id and artifact id
 
-com.example.android
+`com.example.android`
 
-com.apache.maven.plugin
+`com.apache.maven.plugin`

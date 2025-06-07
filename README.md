@@ -17,6 +17,7 @@ sudo mkdir /opt/maven
 sudo chown "$(whoami):$(id -gn)" /opt/maven
 mv apache-maven-3.9.10/ /opt/maven/3.9.10
 
+# updating shell path ($SHELL fish)
 set -Ua fish_user_paths /opt/maven/3.9.10/bin
 source ~/.config/fish/config.fish
 ```

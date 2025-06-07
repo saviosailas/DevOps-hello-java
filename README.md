@@ -72,3 +72,27 @@ Do not use hypens(-), instead use underscore. (Java feature)
 `com.example.android`
 
 `com.apache.maven.plugin`
+
+## Create package
+
+```bash
+cd hello-java
+mvn package
+```
+
+## Make Jar Executable
+
+https://maven.apache.org/shared/maven-archiver/examples/classpath.html
+
+```xml
+        <artifactId>maven-jar-plugin</artifactId>
+            <configuration>
+            <archive>
+                <manifest>
+                <addClasspath>true</addClasspath>
+                <mainClass>com.gitlab.saviosailas.hello_java.App</mainClass>
+                </manifest>
+            </archive>
+            </configuration>
+        ...
+```

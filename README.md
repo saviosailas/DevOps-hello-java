@@ -21,3 +21,49 @@ mv apache-maven-3.9.10/ /opt/maven/3.9.10
 set -Ua fish_user_paths /opt/maven/3.9.10/bin
 source ~/.config/fish/config.fish
 ```
+
+## Create project
+
+https://maven.apache.org/archetypes/maven-archetype-quickstart/
+
+Create maven project using "quick start" archetype
+
+```bash
+mvn archetype:generate "-DarchetypeGroupId=org.apache.maven.archetypes" "-DarchetypeArtifactId=maven-archetype-quickstart" "-DarchetypeVersion=1.5"
+```
+Then add group id, artifact id, version and package name
+
+#### Guidelines
+https://maven.apache.org/guides/mini/guide-naming-conventions.html
+
+[-]  group id
+- reverse domain name
+
+com.example
+
+com.github.username
+
+[-]  artifact id
+- Name of package (jarwar and etc), unique id within the group
+- lower case letter and hypens
+
+my-app
+
+user-service
+
+[-]  version
+
+- MAJOR.MINOR.PATH
+- -SNAPSHOT for unstable or development build
+
+1.0.1
+
+1.0.-SNAPSHOT
+
+[-]  package name
+
+- Combination of group id and artifact id
+
+com.example.android
+
+com.apache.maven.plugin

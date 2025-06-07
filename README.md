@@ -1,5 +1,12 @@
 # helloJava
 
+## Install Java
+
+```bash
+sudo apt install nala -y
+sudo nala install openjdk-17-jdk -y
+export PATH=$PATH:dirname $(dirname $(readlink -f $(which javac)))
+```
 
 
 ## Install maven

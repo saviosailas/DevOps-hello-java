@@ -6,10 +6,16 @@
 # Note that environment variables can be set in several places
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 stages:
-- test
-- secret-detection
+  - secret-detection
+  - test
+  - package
+
 sast:
   stage: test
+  script:
+    - echo "Starting the unit testing...."
+    - mvn test
+
 include:
 - template: Security/SAST.gitlab-ci.yml
 - template: Security/Secret-Detection.gitlab-ci.yml
@@ -17,3 +23,9 @@ variables:
   SECRET_DETECTION_ENABLED: 'true'
 secret_detection:
   stage: secret-detection
+
+package-job:
+  stage: package
+  script:
+    - echo "Creating package (.jar file)"
+    - mvn package

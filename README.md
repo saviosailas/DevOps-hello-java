@@ -82,6 +82,15 @@ mvn package
 
 ## Make Jar Executable
 
+> Manually choosing class path
+
+```bash
+java -cp \ # class path
+ example.jar com.github.example.App
+```
+
+> Adding main class inside MANIFEST.MF of artifactory/package file
+
 https://maven.apache.org/shared/maven-archiver/examples/classpath.html
 
 ```xml

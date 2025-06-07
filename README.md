@@ -67,6 +67,8 @@ MAJOR.MINOR.PATH
 
 Combination of group id and artifact id
 
+Do not use hypens(-), instead use underscore. (Java feature)
+
 `com.example.android`
 
 `com.apache.maven.plugin`

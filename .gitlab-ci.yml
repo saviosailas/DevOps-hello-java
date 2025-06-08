@@ -30,6 +30,17 @@ test-job:
 
 package-job:
   stage: package
+  artifacts:
+    untracked: false
+    when: on_success
+    access: all
+    expire_in: 30 days
+    paths:
+      - "**/target/*.jar"
+      - "**/target/surefire-reports/"
+      - "**/target/site/surefire-report.html"
+    reports:
+      junit: "**/target/surefire-reports/*.xml"  
   script:
     - echo "Creating package (.jar file)"
     - cd hello-java

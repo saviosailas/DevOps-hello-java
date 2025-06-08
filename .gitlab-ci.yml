@@ -32,4 +32,5 @@ package-job:
   stage: package
   script:
     - echo "Creating package (.jar file)"
+    - cd hello-java
     - mvn package

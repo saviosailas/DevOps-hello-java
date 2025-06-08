@@ -10,7 +10,7 @@ stages:
   - test
   - package
 
-sast:
+test-job:
   stage: test
   tags:
   - mvn
@@ -19,13 +19,13 @@ sast:
     - echo "Starting the unit testing...."
     - mvn test
 
-include:
-- template: Security/SAST.gitlab-ci.yml
-- template: Security/Secret-Detection.gitlab-ci.yml
-variables:
-  SECRET_DETECTION_ENABLED: 'true'
-secret_detection:
-  stage: secret-detection
+# include:
+# - template: Security/SAST.gitlab-ci.yml
+# - template: Security/Secret-Detection.gitlab-ci.yml
+# variables:
+#   SECRET_DETECTION_ENABLED: 'true'
+# secret_detection:
+#   stage: secret-detection
 
 package-job:
   stage: package

@@ -17,7 +17,7 @@ test-job:
   - java
   script:
     - echo "Starting the unit testing...."
-    # - mvn test
+    - mvn test
 
 # include:
 # - template: Security/SAST.gitlab-ci.yml
@@ -31,4 +31,4 @@ package-job:
   stage: package
   script:
     - echo "Creating package (.jar file)"
-    # - mvn package
+    - mvn package

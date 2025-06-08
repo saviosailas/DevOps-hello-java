@@ -8,7 +8,6 @@ sudo apt install nala -y
 sudo nala install openjdk-17-jdk -y
 
 echo 'export JAVA_HOME=dirname $(dirname $(readlink -f $(which javac)))' >> ~/.bashrc
-
 ```
 
 

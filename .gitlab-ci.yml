@@ -12,6 +12,9 @@ stages:
 
 sast:
   stage: test
+  tag:
+  - mvn
+  - java
   script:
     - echo "Starting the unit testing...."
     - mvn test

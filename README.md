@@ -6,8 +6,9 @@
 sudo apt update
 sudo apt install nala -y
 sudo nala install openjdk-17-jdk -y
-# TODO: update in bashrc
-export JAVA_HOME=dirname $(dirname $(readlink -f $(which javac)))
+
+echo 'export JAVA_HOME=dirname $(dirname $(readlink -f $(which javac)))' >> ~/.bashrc
+
 ```
 
 
@@ -25,13 +26,15 @@ tar xzvf apache-maven-3.9.10-bin.tar.gz
 sudo mkdir /opt/maven
 sudo chown "$(whoami):$(id -gn)" /opt/maven
 mv apache-maven-3.9.10/ /opt/maven/3.9.10
-
-# TODO: Update bashrc
-```bash
-
 ```
 
-# updating shell path ($SHELL fish)
+# updating bash shell path
+```bash
+echo 'export PATH=$PATH:/opt/maven/3.9.10/bin' >> ~/.bashrc
+```
+
+# updating fish shell path
+```bash
 set -Ua fish_user_paths /opt/maven/3.9.10/bin
 source ~/.config/fish/config.fish
 ```
@@ -96,18 +99,20 @@ mvn package
 
 ## Make Jar Executable
 
-> Manually choosing class path
+Manually choosing class path
 
 ```bash
 java -cp \ # class path
  example.jar com.github.example.App
 ```
+OR
 
-> Adding main class inside MANIFEST.MF of artifactory/package file
+Adding main class inside MANIFEST.MF of artifactory/package file
 
 https://maven.apache.org/shared/maven-archiver/examples/classpath.html
 
 ```xml
+        ...
         <artifactId>maven-jar-plugin</artifactId>
             <configuration>
             <archive>
@@ -146,5 +151,7 @@ sudo gitlab-runner start
 
 #### Command to register runner
 ```bash
-sudo gitlab-runner register --url https://gitlab.com/ --registration-token xxxxxxxxxxxxxxxxxxxxxxxxx
+gitlab-runner register --url https://gitlab.com --token glrt-wE9FcPX7qP-kHDChnlCIQm86MQpwOjE2MTZsZQp0OjMKdTo0Z2JoNxg.01.1j1l8dp6s
+# Registration token is deprecated
+# sudo gitlab-runner register --url https://gitlab.com/ --registration-token xxxxxxxxxxxxxxxxxxxxxxxxx
 ```

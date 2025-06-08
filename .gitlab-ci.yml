@@ -17,6 +17,7 @@ test-job:
   - java
   script:
     - echo "Starting the unit testing...."
+    - cd hello-java
     - mvn test
 
 # include:

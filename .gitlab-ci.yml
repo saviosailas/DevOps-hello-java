@@ -12,7 +12,7 @@ stages:
 
 sast:
   stage: test
-  tag:
+  tags:
   - mvn
   - java
   script:

@@ -3,9 +3,11 @@
 ## Install Java
 
 ```bash
+sudo apt update
 sudo apt install nala -y
 sudo nala install openjdk-17-jdk -y
-export PATH=$PATH:dirname $(dirname $(readlink -f $(which javac)))
+# TODO: update in bashrc
+export JAVA_HOME=dirname $(dirname $(readlink -f $(which javac)))
 ```
 
 
@@ -15,7 +17,7 @@ https://maven.apache.org/download.cgi
 
 ```bash
 # install from package manager
-sudo apt install maven
+sudo nala install maven
 
 # Or download from maven website
 wget https://dlcdn.apache.org/maven/maven-3/3.9.10/binaries/apache-maven-3.9.10-bin.tar.gz
@@ -23,6 +25,11 @@ tar xzvf apache-maven-3.9.10-bin.tar.gz
 sudo mkdir /opt/maven
 sudo chown "$(whoami):$(id -gn)" /opt/maven
 mv apache-maven-3.9.10/ /opt/maven/3.9.10
+
+# TODO: Update bashrc
+```bash
+
+```
 
 # updating shell path ($SHELL fish)
 set -Ua fish_user_paths /opt/maven/3.9.10/bin
@@ -117,14 +124,22 @@ https://maven.apache.org/shared/maven-archiver/examples/classpath.html
 ## Install  Gitlab runner
 
 #### Download the binary for your system
-`sudo curl -L --output /usr/local/bin/gitlab-runner https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-linux-amd64`
+```bash
+sudo curl -L --output /usr/local/bin/gitlab-runner https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-linux-amd64
+```
 
 #### Give it permission to execute
-`sudo chmod +x /usr/local/bin/gitlab-runner`
+```bash
+sudo chmod +x /usr/local/bin/gitlab-runner
+```
 
 #### Create a GitLab Runner user
-`sudo useradd --comment 'GitLab Runner' --create-home gitlab-runner --shell /bin/bash`
+```bash
+sudo useradd --comment 'GitLab Runner' --create-home gitlab-runner --shell /bin/bash
+```
 
 #### Install and run as a service
-`sudo gitlab-runner install --user=gitlab-runner --working-directory=/home/gitlab-runner`
-`sudo gitlab-runner start`
+```bash
+sudo gitlab-runner install --user=gitlab-runner --working-directory=/home/gitlab-runner
+sudo gitlab-runner start
+```

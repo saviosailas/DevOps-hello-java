@@ -154,3 +154,8 @@ gitlab-runner register --url https://gitlab.com --token glrt-wE9FcPX7qP-kHDChnlC
 # Registration token is deprecated
 # sudo gitlab-runner register --url https://gitlab.com/ --registration-token xxxxxxxxxxxxxxxxxxxxxxxxx
 ```
+#### Run gitlab-runner
+
+```bash
+gitlab-runner run
+```

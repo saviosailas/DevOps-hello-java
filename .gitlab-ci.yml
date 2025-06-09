@@ -15,8 +15,8 @@ stages:
 test-job:
   stage: test
   tags:
-  - mvn
-  - java
+   - mvn
+   - java
   script:
     - echo "Starting the unit testing...."
     - cd hello-java
@@ -66,3 +66,12 @@ package-webapp:
     - cd my-web-app
     - mvn package
 
+deploy-webapp:
+  stage: deploy-webapp
+  tags:
+    - mvn
+    - java
+  script:
+    - echo "deploying weba app.."
+    - cd my-web-app
+    - cp target/my-web-app.war /var/bin/tomcat10/webapps/

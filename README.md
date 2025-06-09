@@ -170,3 +170,9 @@ Define value for property 'artifactId': my-web-app
 Define value for property 'version' 1.0-SNAPSHOT: 0.1.beta
 Define value for property 'package' com.gitlab.saviosailas: com.gitlab.saviosailas.my_web_app
 ```
+
+#### Create package (.war)
+
+```bash
+mvn package
+```

@@ -32,7 +32,7 @@ test-job:
 
 package-job:
   stage: package
-  dependency:
+  dependencies:
     - "test"
   artifacts:
     untracked: false
@@ -70,7 +70,7 @@ package-webapp:
 
 deploy-webapp:
   stage: deploy-webapp
-  dependency:
+  dependencies:
     - "package-web"
   tags:
     - mvn

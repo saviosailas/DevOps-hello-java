@@ -27,12 +27,12 @@ sudo chown "$(whoami):$(id -gn)" /opt/maven
 mv apache-maven-3.9.10/ /opt/maven/3.9.10
 ```
 
-# updating bash shell path
+## updating bash shell path
 ```bash
 echo 'export PATH=$PATH:/opt/maven/3.9.10/bin' >> ~/.bashrc
 ```
 
-# updating fish shell path
+## updating fish shell path
 ```bash
 set -Ua fish_user_paths /opt/maven/3.9.10/bin
 source ~/.config/fish/config.fish
@@ -159,6 +159,18 @@ gitlab-runner register --url https://gitlab.com --token xxxxxxxxxxxxxxxxxxxxxxxx
 ```bash
 gitlab-runner run
 ```
+#### Gitlab runner service
+```bash
+# start
+systemctl start gitlab-runner.service
+
+#stop
+systemctl stop gitlab-runner.service
+
+#status
+systemctl status gitlab-runner.service
+```
+### Simple web app
 
 #### Create simple web app
 ```bash
@@ -175,4 +187,15 @@ Define value for property 'package' com.gitlab.saviosailas: com.gitlab.saviosail
 
 ```bash
 mvn package
+```
+
+#### Install tomcat server (v10.0)
+```bash
+sudo nala install tomcat10
+```
+
+#### tomcat service start/stop/status
+```bash
+systemctl start tomcat10.service
+
 ```

@@ -150,7 +150,7 @@ sudo gitlab-runner start
 
 #### Command to register runner
 ```bash
-gitlab-runner register --url https://gitlab.com --token glrt-wE9FcPX7qP-kHDChnlCIQm86MQpwOjE2MTZsZQp0OjMKdTo0Z2JoNxg.01.1j1l8dp6s
+gitlab-runner register --url https://gitlab.com --token xxxxxxxxxxxxxxxxxxxxxxxxxx
 # Registration token is deprecated
 # sudo gitlab-runner register --url https://gitlab.com/ --registration-token xxxxxxxxxxxxxxxxxxxxxxxxx
 ```

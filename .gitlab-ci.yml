@@ -74,4 +74,4 @@ deploy-webapp:
   script:
     - echo "deploying weba app.."
     - cd my-web-app
-    - cp target/my-web-app.war /var/bin/tomcat10/webapps/
+    - cp target/my-web-app.war /var/lib/tomcat10/webapps/

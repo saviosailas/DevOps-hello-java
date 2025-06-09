@@ -226,3 +226,13 @@ Add rule -> All TCP -> source (All/my ip) -> save rule
 sudo cp target/my-web-app.war /var/lib/tomcat10/webapps/
 ```
 Simple web app: [http://localhost:8080/my-web-app](http://localhost:8080/my-web-app)
+
+
+#### Allow gitlab-runner sudo access
+
+```bash
+sudo usermod -aG tomcat gitlab-runner
+sudo systemctl restart gitlab-runner
+sudo chown -R tomcat:tomcat /var/lib/tomcat10/webapps/
+sudo chmod -R g+w /var/lib/tomcat10/webapps/
+```

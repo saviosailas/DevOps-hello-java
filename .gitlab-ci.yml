@@ -33,7 +33,7 @@ test-job:
 package-job:
   stage: package
   dependencies:
-    - "test"
+    - test-job
   artifacts:
     untracked: false
     when: on_success

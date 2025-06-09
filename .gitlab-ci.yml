@@ -32,6 +32,8 @@ test-job:
 
 package-job:
   stage: package
+  dependency:
+    - "test"
   artifacts:
     untracked: false
     when: on_success
@@ -68,6 +70,8 @@ package-webapp:
 
 deploy-webapp:
   stage: deploy-webapp
+  dependency:
+    - "package-web"
   tags:
     - mvn
     - java

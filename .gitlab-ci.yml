@@ -71,7 +71,7 @@ package-webapp:
 deploy-webapp:
   stage: deploy-webapp
   dependencies:
-    - "package-web"
+    - package-webapp
   tags:
     - mvn
     - java

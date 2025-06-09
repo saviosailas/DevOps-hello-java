@@ -196,6 +196,33 @@ sudo nala install tomcat10
 
 #### tomcat service start/stop/status
 ```bash
+#start
 systemctl start tomcat10.service
 
+#stop
+systemctl stop tomcat10.service
+
+#status
+systemctl status tomcat10.service
 ```
+
+Tomcat configutation can be found at `/etc/tomcat10/`.
+
+#### Update AWS EC2 configuration to allow network traffic
+
+EC2 instance -> select the instance -> security group -> Edit bound rules
+
+Add rule -> All TCP -> source (All/my ip) -> save rule
+
+#### tomcat default webpage
+[http://localhost:8080/](http://localhost:8080/)
+
+[https://your-aws-ip:8080](http://localhost:8080/)
+
+#### host on tomcat server
+
+```bash
+# copy war file
+sudo cp target/my-web-app.war /var/lib/tomcat10/webapps/
+```
+Simple web app: [http://localhost:8080/my-web-app](http://localhost:8080/my-web-app)

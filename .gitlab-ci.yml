@@ -9,6 +9,8 @@ stages:
   # - secret-detection
   - test
   - package
+  - package-webapp
+  - deploy-webapp
 
 test-job:
   stage: test
@@ -45,3 +47,22 @@ package-job:
     - echo "Creating package (.jar file)"
     - cd hello-java
     - mvn package
+
+
+package-webapp:
+  stage: package-webapp
+  tags:
+    - mvn
+    - java
+  artifacts:
+    untracked: false
+    when: on_success
+    access: all
+    expire_in: 30 days
+    paths:
+      - "**/target/*.war"
+  script:
+    - echo "started packaging web app"
+    - cd my-web-app
+    - mvn package
+

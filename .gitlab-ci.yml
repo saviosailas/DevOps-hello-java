@@ -19,6 +19,10 @@ test-job:
    - java
   script:
     - echo "Starting the unit testing...."
+    - mvn --version
+    - javac --version
+    - which mvn
+    - which javac
     - cd hello-java
     - mvn test
 

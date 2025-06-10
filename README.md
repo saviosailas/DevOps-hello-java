@@ -7,7 +7,8 @@ sudo apt update
 sudo apt install nala -y
 sudo nala install openjdk-17-jdk -y
 
-echo 'export JAVA_HOME=dirname $(dirname $(readlink -f $(which javac)))' >> ~/.bashrc
+echo 'export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 
@@ -30,6 +31,7 @@ mv apache-maven-3.9.10/ /opt/maven/3.9.10
 ## updating bash shell path
 ```bash
 echo 'export PATH=$PATH:/opt/maven/3.9.10/bin' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 ## updating fish shell path

@@ -231,10 +231,16 @@ Simple web app: [http://localhost:8080/my-web-app](http://localhost:8080/my-web-
 
 
 #### Allow gitlab-runner sudo access
+Runner need write access to deploy package (.war) in `/var/lib/tomcat10/webapps/`
 
 ```bash
 sudo usermod -aG tomcat gitlab-runner
 sudo systemctl restart gitlab-runner
 sudo chown -R tomcat:tomcat /var/lib/tomcat10/webapps/
 sudo chmod -R g+w /var/lib/tomcat10/webapps/
+```
+ - [x] This one worked!
+```bash
+sudo chown -R gitlab-runner /var/lib/tomcat10/webapps/
+sudo chgrp -R gitlab-runner /var/lib/tomcat10/webapps/
 ```

@@ -6,7 +6,7 @@
 
   <groupId>com.gitlab.saviosailas</groupId>
   <artifactId>my-web-app</artifactId>
-  <version>0.1.beta</version>
+  <version>0.2.beta</version>
   <packaging>war</packaging>
 
   <name>my-web-app Maven Webapp</name>

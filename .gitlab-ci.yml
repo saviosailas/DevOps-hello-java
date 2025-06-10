@@ -41,6 +41,9 @@ test-job:
 
 package-job:
   stage: package
+  tags:
+    - mvn
+    - java
   dependencies:
     - test-job
   artifacts:

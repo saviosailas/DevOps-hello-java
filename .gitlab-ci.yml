@@ -27,7 +27,7 @@ test-job:
     - which mvn
     - which javac
     - cd hello-java
-    - mvn clean install
+    - mvn clean #install
     - mvn test
 
 # include:

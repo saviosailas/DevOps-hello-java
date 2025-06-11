@@ -179,10 +179,10 @@ systemctl status gitlab-runner.service
 mvn archetype:generate -DarchetypeGroupId=org.apache.maven.archetypes -DarchetypeArtifactId=maven-archetype-webapp -DarchetypeVersion=1.5
 ```
 ```bash
-Define value for property 'groupId': **com.gitlab.saviosailas**
-Define value for property 'artifactId': **my-web-app**
-Define value for property 'version' 1.0-SNAPSHOT: **0.1.beta**
-Define value for property 'package' com.gitlab.saviosailas: **com.gitlab.saviosailas.my_web_app**
+Define value for property 'groupId': com.gitlab.saviosailas
+Define value for property 'artifactId': my-web-app
+Define value for property 'version' 1.0-SNAPSHOT: 0.1.beta
+Define value for property 'package' com.gitlab.saviosailas: com.gitlab.saviosailas.my_web_app
 ```
 
 #### Create package (.war)

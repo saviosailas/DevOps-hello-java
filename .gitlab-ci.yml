@@ -7,6 +7,7 @@
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 before_script:
   - export PATH=/opt/maven/3.9.10/bin:$PATH
+  - export PATH=/opt/openjdk/bin:$PATH
   - export JAVA_HOME='/opt/openjdk/'
   # /usr/lib/jvm/java-17-openjdk-amd64
   

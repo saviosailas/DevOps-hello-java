@@ -178,7 +178,7 @@ systemctl status gitlab-runner.service
 ```bash
 mvn archetype:generate -DarchetypeGroupId=org.apache.maven.archetypes -DarchetypeArtifactId=maven-archetype-webapp -DarchetypeVersion=1.5
 ```
-```java
+```bash
 Define value for property 'groupId': com.gitlab.saviosailas
 Define value for property 'artifactId': my-web-app
 Define value for property 'version' 1.0-SNAPSHOT: 0.1.beta

@@ -9,6 +9,17 @@ sudo nala install openjdk-17-jdk -y
 
 echo 'export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))' >> ~/.bashrc
 source ~/.bashrc
+
+# or MS version of openjdk
+wget https://aka.ms/download-jdk/microsoft-jdk-17.0.15-linux-x64.tar.gz
+tar xzvf microsoft-jdk-17.0.15-linux-x64.tar.gz
+sudo mkdir /opt/openjdk
+sudo chown "$(whoami):$(id -gn)" /opt/openjdk
+mv jdk-17.0.15+6/* /opt/openjdk
+rm -rf jdk-17.0.15+6/
+
+echo 'export PATH=$PATH:/opt/openjdk/bin' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 

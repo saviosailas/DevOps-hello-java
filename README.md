@@ -255,3 +255,11 @@ sudo chmod -R g+w /var/lib/tomcat10/webapps/
 sudo chown -R gitlab-runner /var/lib/tomcat10/webapps/
 sudo chgrp -R gitlab-runner /var/lib/tomcat10/webapps/
 ```
+
+### Ansible
+
+#### Install Ansible
+
+```bash
+sudo nala install ansible -y
+```

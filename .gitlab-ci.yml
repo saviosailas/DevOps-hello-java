@@ -24,6 +24,8 @@ test-job:
    - java
   script:
     - echo "Starting the unit testing...."
+    - echo $JAVA_HOME
+    - echo $PATH
     - mvn --version
     - javac --version
     - which mvn

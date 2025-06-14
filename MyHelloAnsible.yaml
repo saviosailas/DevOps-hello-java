@@ -1,0 +1,12 @@
+---
+- name: "My simple Ansible hello world"
+  hosts: localhost
+  tasks:
+      # - module and argumnet
+      # argument - sudo apt 
+      # argument - install openjdk-17-jdk 
+    - name: "A simple print statement"
+      command: echo "Hello from Ansible"
+    - name: "machine info"
+      command: whoami
+

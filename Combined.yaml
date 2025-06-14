@@ -1,0 +1,3 @@
+---
+- import_playbook: InstallJava17.yaml
+- import_playbook: IntallMaven3-9-10.yaml

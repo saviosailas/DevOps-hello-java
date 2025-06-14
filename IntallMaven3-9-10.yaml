@@ -1,0 +1,13 @@
+---
+- name: "Playbook to install Maven 3.9.10"
+  hosts: localhost
+  become: yes
+  tasks:
+    - name : "Update apt reference"
+      apt:
+        update_cache: yes
+    - name: "Installing maven  3.9.10"
+      apt:
+        name: mvn=3.9.10
+        state: present
+        allow_downgrade: yes

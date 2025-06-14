@@ -258,8 +258,74 @@ sudo chgrp -R gitlab-runner /var/lib/tomcat10/webapps/
 
 ### Ansible
 
+Manage infrastructure as code using playbook.
+
+Playbook is written using YAML file.
+
+Each playbook will have  multiple plays.
+
+Each play will have set of task
+
+Each task is a terminal command with (without) arguments
+
+Add Virtual info on config file and create machine based on need.
+
 #### Install Ansible
 
 ```bash
 sudo nala install ansible -y
+
+# or install via python
+
+sudo apt install -y python3-pip
+sudo apt install -y build-essential libssl-dev libffi-dev python3-dev
+sudo apt install python3-venv
+python3 -m venv py-agent
+cd ~/environments/
+mkdir ~/environments
+
+echo 'export PATH=$PATH:$HOME/environments/py-agent/bin' >> ~/.bashrc
+source ~/.bashrc
+
+python -m pip install ansible
+
+```
+
+Ansible is using yaml file and every playbook start with ---
+
+```bash
+---
+- name: "My simple Ansible hello world"
+  hosts: localhost
+  tasks:
+    - name: "A simple print statement"
+      command: echo "Hello from Ansible"
+
+```
+
+### Run Ansible playbook
+```bash
+ansible-playbook MyHelloAnsible.yaml
+```
+
+Ansible config file with IP and group name
+```bash
+sudo mkdir /etc/ansible
+sudo touch /etc/ansible/host
+```
+
+Ansible apt doc: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/apt_module.html
+
+### Docker
+
+```bash
+sudo apt install docker.io -y
+
+docker --version
+```
+
+#### docker image list
+
+```bash
+docker image list
 ```

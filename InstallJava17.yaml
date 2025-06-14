@@ -1,0 +1,17 @@
+---
+- name: "Playbook to install Java 17 - openjdk"
+  hosts: localhost
+  become: yes
+  tasks:
+    - name : "simple print using debug"
+      debug:
+        msg: "Hello from Ansible"
+    - name: "Create file"
+      command: touch ~/admin.txt
+    - name : "Update apt reference"
+      apt:
+        update_cache: yes
+    - name: "Installing Java 17"
+      apt:
+        name: openjdk-17-jdk
+        state: present

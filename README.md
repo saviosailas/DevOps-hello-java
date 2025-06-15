@@ -322,10 +322,123 @@ Ansible apt doc: https://docs.ansible.com/ansible/latest/collections/ansible/bui
 sudo apt install docker.io -y
 
 docker --version
+
+docker version
 ```
 
 #### docker image list
 
 ```bash
 docker image list
+```
+## Docker commands
+<pre>
+  run         Create and run a new container from an image
+  exec        Execute a command in a running container
+  ps          List containers
+  pull        Download an image from a registry/repository
+  images      List images
+</pre>
+
+
+## pull docker image
+```bash
+sudo docker pull httpd
+
+# or
+podman pull docker.io/library/httpd
+```
+
+## List running container
+```bash
+sudo docker ps
+
+# or 
+podman ps
+```
+
+## List containers (including stoped)
+```bash
+sudo docker ps -a
+
+# or 
+podman ps -a
+
+## format output in JSON
+podman ps -a --format json
+```
+
+
+## Run container
+```bash
+sudo docker run httpd
+
+# or
+podman run httpd
+```
+
+## Run container in ditached mode
+```bash
+sudo docker run -dit httpd
+
+# or
+ podman run -dit httpd
+ ```
+
+ ## Podman stop
+ ```bash
+$ podman ps
+CONTAINER ID  IMAGE                           COMMAND           CREATED             STATUS             PORTS       NAMES
+253c9777c32c  docker.io/library/httpd:latest  httpd-foreground  About a minute ago  Up About a minute              festive_banzai
+
+podman stop 253c9777c32c
+```
+
+## Port binding and custom name 
+```bash
+sudo docker run -dit --name my-running-app -p 8080:80 httpd
+
+# or 
+podman run -dit --name my-running-app -p 8080:80 httpd
+```
+
+```bash
+ curl http://localhost:8080/
+```
+
+## Interactive docker shell
+```bash
+docker exec -it <container_id/app name> /bin/bash
+
+# or 
+podman exec -it <container_id/app name> /bin/bash
+
+podman exec -it my-running-app /bin/bash
+```
+
+## Delete docker image 
+```bash
+sudo docker image rm <image_id/image_name>
+
+sudo docker image rm httpd
+sudo docker image rm 97662d24417b
+
+# sudo docker images
+
+podman image rm <image_id/image_name>
+
+podman image rm httpd
+podman image rm 97662d24417b
+
+# podman images
+```
+
+### universal read write access
+```bash
+chmod 666 myfile.txt
+```
+
+### Allow docker to run without sudo
+```bash
+sudo chmod 666 /var/run/docker.sock
 ```

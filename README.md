@@ -453,3 +453,46 @@ chmod 666 myfile.txt
 ```bash
 sudo chmod 666 /var/run/docker.sock
 ```
+
+## Allow HTTP trafic for EC2 instance
+
+1. EC2 > instances 
+2. Click on insatnce hyperlink (`i-0ff11b89cc5168fa1`) > security tab
+3. Hyplink under "Security groups" section (`sg-026dfc2efaa34401c`)
+4. Edit inbounds rules > 
+5. Type = All TCP, Source = My IP
+6. Save rule
+
+
+## Jenkinks
+
+Documention: https://github.com/jenkinsci/docker/blob/master/README.md
+
+```bash
+docker run -p 8080:8080 -p 50000:50000 --restart=on-failure jenkins/jenkins:lts-jdk17
+```
+
+```bash
+docker run -p 8080:8080 -p 50000:50000 --restart=on-failure -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk17
+```
+
+```bash
+podman pull docker.io/jenkins/jenkins:lts-jdk17
+```
+
+##### Jenkin intial setup
+
+open EC2 instance public IP with port 8080
+
+[http://34.229.157.0:8080/](http://34.229.157.0:8080/)
+
+Copy the first admin password from ssh terminal or copy from local file.
+`/var/jenkins_home/secrets/initialAdminPassword`
+
+
+Insatll suggested plugin
+
+Jenkins URL > Not now
+
+
+

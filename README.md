@@ -369,7 +369,7 @@ podman ps -a --format json
 ```
 
 
-## Run container
+## Create and Run container from image
 ```bash
 sudo docker run httpd
 
@@ -377,13 +377,24 @@ sudo docker run httpd
 podman run httpd
 ```
 
-## Run container in ditached mode
+## Create and Run container in ditached mode from image
 ```bash
 sudo docker run -dit httpd
 
 # or
  podman run -dit httpd
  ```
+
+ ## Run container
+ ```bash
+ sudo docker start <container_id/container_name>
+
+ # or
+
+ podman start <container_id/container_name>
+
+ podman start my-running-app
+ podman start 53c6fd80a732
 
  ## Podman stop
  ```bash
@@ -438,7 +449,7 @@ podman image rm 97662d24417b
 chmod 666 myfile.txt
 ```
 
-### Allow docker to run without sudo
+### Allow docker to run without sudoF
 ```bash
 sudo chmod 666 /var/run/docker.sock
 ```
